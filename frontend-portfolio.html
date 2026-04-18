@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #f7f6f3;
+      --bg2: #efede8;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #8a8880;
+      --border: #e2dfd8;
+      --accent: #1a1a1a;
+      --tag-bg: #ece9e3;
+      --green: #2d6a4f;
+      --green-light: #e8f5ee;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Instrument Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 3rem;
+      background: rgba(247,246,243,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-contact {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      background: var(--text);
+      color: var(--bg);
+      text-decoration: none;
+      border-radius: 2px;
+      transition: opacity 0.2s;
+    }
+    .nav-contact:hover { opacity: 0.8; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      bottom: -3rem;
+      right: -1rem;
+      font-family: 'DM Serif Display', serif;
+      font-size: 22vw;
+      color: rgba(0,0,0,0.03);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: up 0.8s ease 0.1s forwards;
+    }
+
+    .hero-headline {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3.5rem, 7.5vw, 7rem);
+      line-height: 1.02;
+      color: var(--text);
+      max-width: 16ch;
+      opacity: 0;
+      animation: up 0.8s ease 0.25s forwards;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .hero-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: 4rem;
+      opacity: 0;
+      animation: up 0.8s ease 0.4s forwards;
+    }
+
+    .hero-desc {
+      max-width: 38ch;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+    }
+
+    .hstat-val {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem;
+      font-style: italic;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .hstat-key {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* PREVIEW STRIP — horizontal scrolling showcase */
+    .strip-section {
+      border-top: 1px solid var(--border);
+      padding: 3rem 0;
+      overflow: hidden;
+    }
+
+    .strip-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 3rem 1.5rem;
+    }
+
+    .strip-scroll {
+      display: flex;
+      gap: 16px;
+      padding: 0 3rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      cursor: grab;
+    }
+    .strip-scroll::-webkit-scrollbar { display: none; }
+    .strip-scroll:active { cursor: grabbing; }
+
+    .strip-card {
+      flex-shrink: 0;
+      width: 320px;
+      scroll-snap-align: start;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .strip-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transform: translateY(-3px);
+    }
+
+    .strip-browser {
+      background: #f0eeeb;
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .dot-r { background: #ff6058; }
+    .dot-y { background: #ffc130; }
+    .dot-g { background: #27c93f; }
+
+    .strip-url {
+      margin-left: 0.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      color: var(--muted);
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .strip-preview {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .strip-preview iframe {
+      width: 200%;
+      height: 200%;
+      transform: scale(0.5);
+      transform-origin: top left;
+      pointer-events: none;
+      border: none;
+    }
+
+    .strip-preview .preview-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--border);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .strip-info {
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .strip-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .strip-type {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+
+    /* MAIN PORTFOLIO GRID */
+    #work {
+      padding: 6rem 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .work-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.45rem 1rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+
+    /* PROJECT CARDS GRID */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+    .project-card:hover {
+      box-shadow: 0 12px 40px rgba(0,0,0,0.09);
+      transform: translateY(-4px);
+    }
+    .project-card.hidden { display: none; }
+
+    /* Browser chrome */
+    .card-browser {
+      background: #f0eeeb;
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-url {
+      margin-left: 0.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      flex: 1;
+      background: rgba(0,0,0,0.04);
+      border-radius: 3px;
+      padding: 0.25rem 0.6rem;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    /* Preview area */
+    .card-preview {
+      height: 260px;
+      overflow: hidden;
+      position: relative;
+      background: var(--bg2);
+    }
+
+    .card-preview iframe {
+      width: 160%;
+      height: 160%;
+      transform: scale(0.625);
+      transform-origin: top left;
+      pointer-events: none;
+      border: none;
+    }
+
+    .card-preview .placeholder-preview {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .placeholder-preview svg { opacity: 0.15; }
+
+    .placeholder-preview span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Hover overlay */
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(24,24,27,0.0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+    .project-card:hover .card-overlay { background: rgba(24,24,27,0.55); }
+
+    .overlay-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bg);
+      border: 1px solid rgba(247,246,243,0.5);
+      padding: 0.7rem 1.6rem;
+      border-radius: 2px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s, transform 0.3s;
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .project-card:hover .overlay-btn { opacity: 1; transform: translateY(0); }
+
+    /* Card meta */
+    .card-meta {
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .card-info {}
+
+    .card-name {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      background: var(--tag-bg);
+      color: var(--muted);
+      border-radius: 2px;
+    }
+
+    .card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .card-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    .card-live {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      text-decoration: none;
+      background: var(--green-light);
+      padding: 0.3rem 0.7rem;
+      border-radius: 100px;
+    }
+    .live-dot {
+      width: 6px; height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: blink 2s ease infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ADD PROJECT CTA */
+    .add-card {
+      background: transparent;
+      border: 2px dashed var(--border);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      min-height: 340px;
+      padding: 2rem;
+      text-align: center;
+    }
+    .add-card:hover { border-color: var(--text); background: rgba(0,0,0,0.01); }
+
+    .add-icon {
+      width: 44px; height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--muted);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .add-card:hover .add-icon { border-color: var(--text); color: var(--text); }
+
+    .add-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .add-sub {
+      font-size: 0.75rem;
+      color: var(--border);
+      max-width: 20ch;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24,24,27,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 8px;
+      width: min(560px, 92vw);
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.3s ease;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+    }
+    .modal-backdrop.open .modal { transform: none; }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+    }
+
+    .modal-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0.25rem;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--text); }
+
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+
+    label {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.75rem 1rem;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--text); }
+    textarea { resize: vertical; min-height: 80px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .tag-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      min-height: 42px;
+      align-items: center;
+    }
+    .tag-input-row:focus-within { border-color: var(--text); }
+
+    .tag-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--tag-bg);
+      border-radius: 2px;
+      padding: 0.2rem 0.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .tag-chip button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.75rem;
+      line-height: 1;
+      padding: 0;
+      width: auto;
+    }
+    .tag-chip-input {
+      background: none;
+      border: none;
+      outline: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      min-width: 80px;
+      color: var(--text);
+      padding: 0.2rem 0.3rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      border-radius: 4px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: opacity 0.2s;
+    }
+    .btn-submit:hover { opacity: 0.85; }
+
+    /* FULLSCREEN PREVIEW MODAL */
+    .preview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: #18181b;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .preview-modal.open { opacity: 1; pointer-events: all; }
+
+    .preview-topbar {
+      background: #111113;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .preview-dots { display: flex; gap: 0.4rem; }
+
+    .preview-close-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .preview-url-bar {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border-radius: 6px;
+      padding: 0.35rem 1rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.4);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .preview-close-x {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      padding: 0.35rem 1rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .preview-close-btn:hover .preview-close-x { color: #fff; border-color: rgba(255,255,255,0.3); }
+
+    .preview-frame-wrap {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .preview-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .preview-frame-wrap .no-url-msg {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 1rem;
+      color: rgba(255,255,255,0.3);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* ABOUT + CONTACT */
+    .about-contact {
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ac-left {
+      padding: 6rem 3rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .ac-right {
+      padding: 6rem 3rem;
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .ac-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .ac-right .ac-label { color: rgba(247,246,243,0.4); }
+
+    .ac-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .ac-right .ac-heading { color: var(--bg); }
+
+    .ac-body {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .ac-email {
+      display: block;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--bg);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(247,246,243,0.2);
+      padding-bottom: 0.75rem;
+      margin-top: 2.5rem;
+      transition: border-color 0.25s;
+    }
+    .ac-email:hover { border-color: rgba(247,246,243,0.6); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    /* ANIMATIONS */
+    @keyframes up {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 1.5rem 4rem; }
+      .hero-foot { flex-direction: column; gap: 2rem; align-items: flex-start; }
+      #work { padding: 4rem 1.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .about-contact { grid-template-columns: 1fr; }
+      .ac-left { border-right: none; border-bottom: 1px solid var(--border); padding: 4rem 1.5rem; }
+      .ac-right { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Andrew Manteza</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="https://github.com" target="_blank">
+            <i class="bi bi-github"></i> GitHub
+          </a>
+        </li>
+        <li><a href="https://www.linkedin.com/in/andrew-manteza-b004481b5/" target="_blank">
+            <i class="bi bi-github"></i> Linkedin
+          </a>
+        </li>
+
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <a href="#contact" class="nav-contact">Hire me</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-text">UI</div>
+    <p class="hero-tag">Frontend Designer & Developer</p>
+    <h1 class="hero-headline">
+      Building the web, <em>pixel by pixel.</em>
+    </h1>
+    <div class="hero-foot">
+      <p class="hero-desc">
+        I craft interfaces that are fast, beautiful, and intentionalfrom landing pages to full design systems.
+      </p>
+      
+    </div>
+  </section>
+
+  <!-- HORIZONTAL STRIP -->
+  <div class="strip-section">
+    <p class="strip-label">Recent work — drag to explore</p>
+    <div class="strip-scroll" id="stripScroll">
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+  <!-- MAIN WORK GRID -->
+  <section id="work">
+    <div class="work-header reveal">
+      <h2 class="section-title">All Projects</h2>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All</button>
+      </div>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+      <!-- cards rendered by JS -->
+      <div class="add-card" id="addCardBtn">
+        <div class="add-icon">+</div>
+        <p class="add-label">Add a project</p>
+        <p class="add-sub">Paste a URL or write your own HTML to preview it live</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + CONTACT -->
+  <div class="about-contact" id="about">
+    <div class="ac-left reveal">
+      <p class="ac-label">About</p>
+      <h2 class="ac-heading">Thoughtful interfaces, made with care.</h2>
+      <p class="ac-body">I'm a frontend designer and developer with a focus on clarity and craft. I make front-end only static custom websites and I am taking requests for new projects. 
+        Computer Science graduate and AI/ML diploma candidate with 3+ years of professional experience across software development, ERP implementation, and data-intensive case management. 
+        Demonstrated ability to build functional web applications (Laravel/PHP), implement enterprise systems (SAP Business One), and extract insights from high-volume data. 
+        Now deepening expertise in Python, machine learning, and data science through a focused graduate program at Lambton College. 
+        Seeking a junior Data Science or ML Engineer role in Canada where strong technical fundamentals meet real-world delivery experience.</p>
+    </div>
+    <div class="ac-right reveal reveal-d1" id="contact">
+      <p class="ac-label">Let's work together</p>
+      <h2 class="ac-heading">Got a project in mind?</h2>
+      <p class="ac-body" style="color:rgba(247,246,243,0.55)">I'm open to freelance projects. Reach out and let's talk.</p>
+      <a href="mailto:hello@yourname.com" class="ac-email">jmilton19072011@gmail.com</a>
+    </div>
+  </div>
+
+  <footer>
+    <p class="footer-copy">© 2026 Andrew Manteza. Built with pure HTML, CSS & JS.</p>
+    <a href="#" style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;color:var(--muted);text-decoration:none;">↑ Top</a>
+  </footer>
+
+  <!-- ADD PROJECT MODAL -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Project</h3>
+        <button class="modal-close" id="closeModal">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>Project Name *</label>
+        <input type="text" id="inp-name" placeholder="e.g. Acme Landing Page" />
+      </div>
+
+      <div class="form-group">
+        <label>Live URL (optional)</label>
+        <input type="url" id="inp-url" placeholder="https://yourproject.com" />
+        <p style="font-size:0.68rem;color:var(--muted);margin-top:0.4rem;">We'll show a live iframe preview if the site allows embedding.</p>
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="inp-desc" placeholder="What is this project?"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0">
+          <label>Category *</label>
+          <select id="inp-cat">
+            <option value="Landing Page">Landing Page</option>
+            <option value="Dashboard">Dashboard</option>
+            <option value="E-commerce">E-commerce</option>
+            <option value="Portfolio">Portfolio</option>
+            <option value="Design System">Design System</option>
+            <option value="Component">Component</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label>Year</label>
+          <input type="number" id="inp-year" placeholder="2026" min="2000" max="2099" />
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:1.4rem">
+        <label>Tags (press Enter to add)</label>
+        <div class="tag-input-row" id="tagInputRow">
+          <input class="tag-chip-input" id="tagInput" placeholder="React, Tailwind…" />
+        </div>
+      </div>
+
+      <button class="btn-submit" id="submitProject">Add to Portfolio</button>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN PREVIEW MODAL -->
+  <div class="preview-modal" id="previewModal">
+    <div class="preview-topbar">
+      <div class="preview-dots">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+      </div>
+      <div class="preview-url-bar" id="previewUrlBar">about:blank</div>
+      <button class="preview-close-btn" id="closePreview">
+        <span class="preview-close-x">Close Preview</span>
+      </button>
+    </div>
+    <div class="preview-frame-wrap" id="previewFrameWrap">
+      <!-- iframe injected dynamically -->
+    </div>
+  </div>
+
+  <script>
+    // ─── STATE ────────────────────────────────────────────────────────────────
+    let projects = JSON.parse(localStorage.getItem('portfolio_projects') || '[]');
+    let tags = [];
+    let activeFilter = 'all';
+
+    function save() {
+      localStorage.setItem('portfolio_projects', JSON.stringify(projects));
+    }
+
+    // ─── ANIMATE COUNTER ─────────────────────────────────────────────────────
+    function animateCount(el, target, duration = 800) {
+      let start = 0;
+      const step = timestamp => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        el.textContent = Math.floor(progress * target);
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(step);
+    }
+
+    function updateStatCount() {
+      const el = document.getElementById('stat-projects');
+      animateCount(el, projects.length);
+    }
+
+    // ─── RENDER ───────────────────────────────────────────────────────────────
+    function getAllCategories() {
+      const cats = new Set(projects.map(p => p.category));
+      return Array.from(cats);
+    }
+
+    function renderFilterBar() {
+      const bar = document.getElementById('filterBar');
+      const cats = getAllCategories();
+      bar.innerHTML = `<button class="filter-btn ${activeFilter === 'all' ? 'active' : ''}" data-filter="all">All</button>`;
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn' + (activeFilter === cat ? ' active' : '');
+        btn.dataset.filter = cat;
+        btn.textContent = cat;
+        bar.appendChild(btn);
+      });
+      bar.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderAll();
+        });
+      });
+    }
+
+    function createBrowserBar(url) {
+      return `
+        <div class="card-browser">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+          <div class="card-url">${url || 'local project'}</div>
+        </div>`;
+    }
+
+    function createPreviewArea(project) {
+      if (project.url) {
+        return `
+          <div class="card-preview">
+            <iframe src="${project.url}" loading="lazy" sandbox="allow-scripts allow-same-origin" title="${project.name}"></iframe>
+            <div class="card-overlay">
+              <button class="overlay-btn" onclick="openPreview(${project.id})">
+                <svg width="13" height="13" fill="none" viewBox="0 0 13 13" stroke="currentColor" stroke-width="1.5"><path d="M1 12L12 1M12 1H5M12 1V8"/></svg>
+                View fullscreen
+              </button>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="card-preview">
+          <div class="placeholder-preview">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <rect x="2" y="6" width="36" height="28" rx="3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M2 12h36" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="7" cy="9" r="1.5" fill="currentColor"/>
+              <circle cx="12" cy="9" r="1.5" fill="currentColor"/>
+            </svg>
+            <span>No URL — local project</span>
+          </div>
+        </div>`;
+    }
+
+    function renderCard(project) {
+      const show = activeFilter === 'all' || activeFilter === project.category;
+      const card = document.createElement('div');
+      card.className = 'project-card' + (show ? '' : ' hidden');
+      card.dataset.id = project.id;
+      card.innerHTML = `
+        ${createBrowserBar(project.url)}
+        ${createPreviewArea(project)}
+        <div class="card-meta">
+          <div class="card-info">
+            <div class="card-name">${project.name}</div>
+            ${project.desc ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:0.3rem;line-height:1.5;">${project.desc}</div>` : ''}
+            <div class="card-tags">
+              ${(project.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
+              ${project.category ? `<span class="tag">${project.category}</span>` : ''}
+            </div>
+          </div>
+          <div class="card-right">
+            <span class="card-year">${project.year || new Date().getFullYear()}</span>
+            ${project.url ? `<a class="card-live" href="${project.url}" target="_blank" rel="noopener"><span class="live-dot"></span>Live</a>` : ''}
+          </div>
+        </div>`;
+      return card;
+    }
+
+    function renderStrip() {
+      const strip = document.getElementById('stripScroll');
+      strip.innerHTML = '';
+      const recent = [...projects].slice(-6).reverse();
+      if (recent.length === 0) {
+        strip.innerHTML = `<div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.15em;padding:1rem 0;">Add projects to see them here →</div>`;
+        return;
+      }
+      recent.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'strip-card';
+        card.innerHTML = `
+          <div class="strip-browser">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+            <span class="strip-url">${p.url || 'local project'}</span>
+          </div>
+          <div class="strip-preview">
+            ${p.url
+              ? `<iframe src="${p.url}" loading="lazy" sandbox="allow-scripts allow-same-origin" title="${p.name}"></iframe>`
+              : `<div class="preview-placeholder">No URL</div>`
+            }
+          </div>
+          <div class="strip-info">
+            <div>
+              <div class="strip-name">${p.name}</div>
+              <div class="strip-type">${p.category}</div>
+            </div>
+          </div>`;
+        if (p.url) card.style.cursor = 'pointer';
+        card.addEventListener('click', () => openPreview(p.id));
+        strip.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      const grid = document.getElementById('projectsGrid');
+      // Remove all cards except add button
+      grid.querySelectorAll('.project-card').forEach(el => el.remove());
+      renderFilterBar();
+      updateStatCount();
+      // Insert cards before add button
+      const addBtn = document.getElementById('addCardBtn');
+      projects.forEach(p => {
+        const card = renderCard(p);
+        grid.insertBefore(card, addBtn);
+      });
+      renderStrip();
+    }
+
+    // ─── DRAG TO SCROLL ───────────────────────────────────────────────────────
+    const strip = document.getElementById('stripScroll');
+    let isDown = false, startX, scrollLeft;
+    strip.addEventListener('mousedown', e => { isDown = true; startX = e.pageX - strip.offsetLeft; scrollLeft = strip.scrollLeft; });
+    strip.addEventListener('mouseleave', () => { isDown = false; });
+    strip.addEventListener('mouseup', () => { isDown = false; });
+    strip.addEventListener('mousemove', e => {
+      if (!isDown) return;
+      e.preventDefault();
+      strip.scrollLeft = scrollLeft - (e.pageX - strip.offsetLeft - startX);
+    });
+
+    // ─── ADD MODAL ────────────────────────────────────────────────────────────
+    const modal = document.getElementById('addModal');
+    document.getElementById('addCardBtn').addEventListener('click', () => {
+      modal.classList.add('open');
+      document.getElementById('inp-year').value = new Date().getFullYear();
+    });
+    document.getElementById('closeModal').addEventListener('click', closeAddModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeAddModal(); });
+
+    function closeAddModal() {
+      modal.classList.remove('open');
+      // reset
+      document.getElementById('inp-name').value = '';
+      document.getElementById('inp-url').value = '';
+      document.getElementById('inp-desc').value = '';
+      document.getElementById('inp-cat').value = 'Landing Page';
+      tags = [];
+      renderTags();
+    }
+
+    // Tag input
+    const tagInput = document.getElementById('tagInput');
+    tagInput.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ',') && tagInput.value.trim()) {
+        e.preventDefault();
+        const val = tagInput.value.trim().replace(/,$/, '');
+        if (val && !tags.includes(val)) tags.push(val);
+        tagInput.value = '';
+        renderTags();
+      }
+      if (e.key === 'Backspace' && !tagInput.value && tags.length) {
+        tags.pop();
+        renderTags();
+      }
+    });
+
+    function renderTags() {
+      const row = document.getElementById('tagInputRow');
+      row.querySelectorAll('.tag-chip').forEach(el => el.remove());
+      tags.forEach((t, i) => {
+        const chip = document.createElement('div');
+        chip.className = 'tag-chip';
+        chip.innerHTML = `${t}<button type="button" onclick="removeTag(${i})">×</button>`;
+        row.insertBefore(chip, tagInput);
+      });
+    }
+
+    window.removeTag = function(i) { tags.splice(i, 1); renderTags(); };
+
+    document.getElementById('submitProject').addEventListener('click', () => {
+      const name = document.getElementById('inp-name').value.trim();
+      if (!name) { document.getElementById('inp-name').focus(); return; }
+
+      const project = {
+        id: Date.now(),
+        name,
+        url: document.getElementById('inp-url').value.trim(),
+        desc: document.getElementById('inp-desc').value.trim(),
+        category: document.getElementById('inp-cat').value,
+        year: document.getElementById('inp-year').value || new Date().getFullYear(),
+        tags: [...tags],
+      };
+
+      projects.push(project);
+      save();
+      tags = [];
+      closeAddModal();
+      renderAll();
+    });
+
+    // ─── FULLSCREEN PREVIEW ───────────────────────────────────────────────────
+    const previewModal = document.getElementById('previewModal');
+
+    window.openPreview = function(id) {
+      const project = projects.find(p => p.id === id);
+      if (!project) return;
+      const wrap = document.getElementById('previewFrameWrap');
+      document.getElementById('previewUrlBar').textContent = project.url || 'local project';
+      if (project.url) {
+        wrap.innerHTML = `<iframe src="${project.url}" title="${project.name}"></iframe>`;
+      } else {
+        wrap.innerHTML = `<div class="no-url-msg"><svg width="36" height="36" fill="none" viewBox="0 0 36 36" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"><rect x="2" y="5" width="32" height="26" rx="3"/><path d="M2 11h32"/></svg><span>No URL — add one to enable preview</span></div>`;
+      }
+      previewModal.classList.add('open');
+    };
+
+    document.getElementById('closePreview').addEventListener('click', () => {
+      previewModal.classList.remove('open');
+      document.getElementById('previewFrameWrap').innerHTML = '';
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        previewModal.classList.remove('open');
+        document.getElementById('previewFrameWrap').innerHTML = '';
+        modal.classList.remove('open');
+      }
+    });
+
+    // ─── SCROLL REVEAL ────────────────────────────────────────────────────────
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ─── INIT ─────────────────────────────────────────────────────────────────
+    renderAll();
+  </script>
+</body>
+</html>
